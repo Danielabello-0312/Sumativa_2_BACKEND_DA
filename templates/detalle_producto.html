@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6">
+        <img src="{{ producto.imagen.url }}" class="img-fluid rounded shadow" alt="{{ producto.nombre }}">
+    </div>
+    <div class="col-md-6">
+        <h1 class="mb-3">{{ producto.nombre }}</h1>
+        <h2 class="text-primary mb-4">${{ producto.precio }}</h2>
+        
+        <div class="mb-3">
+            <span class="badge bg-secondary fs-6">{{ producto.marca }}</span>
+            <span class="badge bg-info text-dark fs-6">{{ producto.categoria }}</span>
+        </div>
+        
+        <div class="mb-4">
+            <h5>Stock disponible:</h5>
+            {% if producto.stock > 0 %}
+            <span class="badge bg-success fs-6">{{ producto.stock }} unidades</span>
+            {% else %}
+            <span class="badge bg-danger fs-6">Agotado</span>
+            {% endif %}
+        </div>
+        
+        <div class="mb-4">
+            <h5>Descripción:</h5>
+            <p class="fs-6">{{ producto.descripcion }}</p>
+        </div>
+        
+        <div class="d-grid gap-2 d-md-flex">
+            {% if producto.stock > 0 %}
+            <button class="btn btn-success btn-lg me-md-2">
+                🛒 Agregar al Carrito
+            </button>
+            {% else %}
+            <button class="btn btn-secondary btn-lg me-md-2" disabled>
+                Producto Agotado
+            </button>
+            {% endif %}
+            <a href="{% url 'home' %}" class="btn btn-outline-secondary btn-lg">← Volver</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
